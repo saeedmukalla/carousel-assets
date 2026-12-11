@@ -1,0 +1,105 @@
+// Scene timeline. Each scene = one voice segment. `els` appear at offset t (seconds from scene start).
+// dur is filled from audio durations by the builder (window.DUR[id]).
+window.SCENES = [
+ {id:'s01', theme:'cream', tag:'عقلية مهندس', cover:true,
+  h:'فيزا <span class="vs">vs</span> ماستركارد',
+  els:[
+   {t:2.1, html:'<div class="pill">أغلب الناس يحسبونهم <b>بنوك</b>…</div>'},
+   {t:4.3, html:'<div class="big-x">وهم أصلاً <b>ما يعطونك ولا ريال</b></div>'},
+  ]},
+ {id:'s02', theme:'navy', h:'3 أشياء لازم تعرفها',
+  els:[
+   {t:1.6, html:'<div class="row"><span class="num">١</span>من وين جات كل وحدة</div>'},
+   {t:3.1, html:'<div class="row"><span class="num">٢</span>كيف تمشي عمليتك</div>'},
+   {t:4.6, html:'<div class="row"><span class="num">٣</span>ليش بطاقتك ترفض أحياناً</div>'},
+  ]},
+ {id:'s03', theme:'navy', h:'قصة <span class="en">VISA</span>',
+  els:[
+   {t:0.8, html:'<div class="year">1958</div><div class="sub"><span class="en">BankAmericard</span> من <b>بنك أوف أمريكا</b></div>'},
+   {t:6.8, html:'<div class="chip">أول بطاقة بائتمان متجدد</div>'},
+   {t:10.0, html:'<div class="arrow">↓</div><div class="year">1976</div><div class="sub">صار اسمها <span class="en gold">VISA</span></div>'},
+   {t:13.0, html:'<div class="chip">اسم يُنطق نفسه بكل اللغات</div>'},
+  ]},
+ {id:'s04', theme:'navy', h:'قصة <span class="en">Mastercard</span>',
+  els:[
+   {t:1.0, html:'<div class="year">1966</div><div class="sub"><b>تحالف بنوك</b> أسس <span class="en">Interbank Card Association</span></div>'},
+   {t:7.9, html:'<div class="chip">البطاقة: <span class="en">Master Charge</span></div>'},
+   {t:10.9, html:'<div class="arrow">↓</div><div class="year">1979</div><div class="sub">صارت <span class="en gold">MasterCard</span></div>'},
+  ]},
+ {id:'s05', theme:'navy', h:'الفرق في البداية',
+  els:[
+   {t:0.6, html:'<div class="vsbox"><div class="col"><div class="en gold logo">VISA</div><div>طلعت من<br><b>بنك واحد</b></div></div></div>'},
+   {t:2.8, html:'<div class="vsbox"><div class="col"><div class="en gold logo">Mastercard</div><div>طلعت من<br><b>تحالف بنوك</b></div></div></div>'},
+  ]},
+ {id:'s06', theme:'navy', loop:true, h:'',
+  els:[
+   {t:0.0, html:'<div class="q">إذا هم <b>مو بنوك</b>…<br>مين يعطيك البطاقة؟ 🤔</div>'},
+   {t:3.7, html:'<div class="q small">ومين ياخذ <b>فلوسك</b>؟</div>'},
+  ]},
+ {id:'s07', theme:'navy', h:'كيف تمشي العملية؟',
+  els:[
+   {t:1.9, html:'<div class="party"><span>👤</span> أنت <small>+ بنكك (المُصدر)</small></div>'},
+   {t:6.4, html:'<div class="party net"><span>⇅</span> الشبكة: <b class="en">VISA</b> / <b class="en">Mastercard</b></div>'},
+   {t:4.3, html:'<div class="party"><span>🏪</span> المتجر <small>+ بنكه</small></div>', order:3},
+   {t:9.6, html:'<div class="chip">الشبكة = الطريق، مو البنك</div>'},
+  ]},
+ {id:'s08', theme:'navy', h:'مين ياخذ وش؟',
+  els:[
+   {t:0.0, html:'<div class="row"><span class="ic">❌</span>الشبكة ما تقرضك ولا تحسب فائدة</div>'},
+   {t:3.4, html:'<div class="row"><span class="ic">🏦</span>القرض والحد والفائدة: <b>بنكك</b></div>'},
+   {t:7.0, html:'<div class="row"><span class="ic">🏪</span>الرسوم الأساسية: <b>على المتجر</b><br><small>والبنك ياخذ حصته منها</small></div>'},
+  ]},
+ {id:'s09', theme:'navy', h:'مين يختار الشبكة؟ <b class="gold">البنك</b>',
+  els:[
+   {t:4.5, html:'<div class="country">🇸🇦 السعودية</div>'},
+   {t:5.9, html:'<div class="bank"><span>الراجحي</span><b class="en">VISA Signature</b></div>'},
+   {t:8.0, html:'<div class="bank"><span>البنك الأهلي السعودي</span><b class="en">Mastercard Flexi</b></div>'},
+   {t:12.1, html:'<div class="bank"><span>ساب</span><b class="en">Mastercard World Elite</b></div>'},
+   {t:14.5, html:'<div class="bank"><span>البنك السعودي للاستثمار</span><b class="en">VISA Signature</b></div>'},
+   {t:16.9, html:'<div class="bank local"><span>مدى</span><b>الشبكة المحلية</b></div>'},
+  ]},
+ {id:'s10', theme:'navy', h:'مين يختار الشبكة؟ <b class="gold">البنك</b>',
+  els:[
+   {t:0.0, html:'<div class="country">🇾🇪 اليمن</div>'},
+   {t:1.0, html:'<div class="bank"><span>البنك الأهلي اليمني</span><b class="en">VISA + Mastercard</b></div>'},
+   {t:4.5, html:'<div class="bank"><span>بنك الكريمي</span><b class="en">Mastercard</b></div>'},
+   {t:5.5, html:'<div class="bank"><span>بنك البسيري</span><b class="en">Mastercard</b></div>'},
+  ]},
+ {id:'s11', theme:'navy', loop:true, h:'',
+  els:[
+   {t:0.0, html:'<div class="q">بطاقتك <b>رفضت</b><br>في موقع أجنبي؟ ❌</div>'},
+   {t:4.0, html:'<div class="q small">هنا الفايدة الحقيقية 👇</div>'},
+  ]},
+ {id:'s12', theme:'navy', h:'<span class="num">١</span> المشكلة غالباً مو في الشبكة',
+  els:[
+   {t:3.3, html:'<div class="row"><span class="ic">✅</span>فعّل <b>الشراء الدولي</b> من بنكك</div>'},
+   {t:5.7, html:'<div class="row"><span class="ic">✅</span>فعّل <b>الشراء من الإنترنت</b></div>'},
+  ]},
+ {id:'s13', theme:'navy', h:'<span class="num">٢</span> كيف تشتري أونلاين؟',
+  els:[
+   {t:0.0, html:'<div class="card front"><div class="chip-ic"></div><div class="cnum en">5262 •••• •••• 1234</div><div class="cexp en">EXP 08/29</div><div class="lbl l1">رقم البطاقة</div><div class="lbl l2">تاريخ الانتهاء</div></div>', key:'card'},
+   {t:5.5, html:'<div class="card back"><div class="strip"></div><div class="sig"></div><div class="cvv en">123</div><div class="lbl l3">CVV · ثلاث أرقام ورا البطاقة</div></div>', key:'card', replace:true},
+   {t:9.5, html:'<div class="chip">يثبت إن البطاقة معك فعلاً</div>'},
+   {t:14.0, html:'<div class="row"><span class="ic">🚫</span>المتاجر ممنوع تحتفظ فيه</div>'},
+   {t:18.0, html:'<div class="row"><span class="ic">⚠️</span><span class="en">CVV</span> ≠ الرقم السري حق الصراف</div>'},
+  ]},
+ {id:'s14', theme:'navy', h:'بعدها: رمز التحقق',
+  els:[
+   {t:0.0, html:'<div class="otp en">● ● ● ● ● ●</div>'},
+   {t:3.0, html:'<div class="bank"><span class="en">VISA</span><b class="en">Visa Secure</b></div>'},
+   {t:5.0, html:'<div class="bank"><span class="en">Mastercard</span><b class="en">Mastercard ID Check</b></div>'},
+   {t:8.0, html:'<div class="row"><span class="ic">📱</span>يوصل على رقمك المسجل في البنك</div>'},
+   {t:13.5, html:'<div class="row warn"><span class="ic">🚫</span>لا تعطيه لأحد… حتى موظف البنك</div>'},
+  ]},
+ {id:'s15', theme:'navy', h:'<span class="num">٣</span> تدفع برا؟',
+  els:[
+   {t:1.5, html:'<div class="q small">بعملتك ولا بعملة البلد؟</div>'},
+   {t:5.0, html:'<div class="row"><span class="ic">💱</span>خيار عملتك = <b>سعر صرف + رسوم إضافية</b></div>'},
+   {t:9.0, html:'<div class="chip">القرار لك… مو للمتجر</div>'},
+  ]},
+ {id:'s16', theme:'cream', tag:'عقلية مهندس', outro:true, h:'الشبكة <span class="vs">تربط</span>…<br>والبنك <span class="vs">يقرض</span>',
+  els:[
+   {t:3.0, html:'<div class="pill">بطاقتك من أي بنك؟ وعلى أي شبكة؟<br><b>اكتبها بالتعليقات 👇</b></div>'},
+   {t:7.0, html:'<div class="follow">تابع <span class="en" dir="ltr">@mr.3kbari</span></div>'},
+  ]},
+];
