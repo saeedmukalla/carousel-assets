@@ -1,0 +1,10 @@
+reel-ep1/frames/
+reel-ep1/stills/
+reel-ep1/chk/
+reel-ep1/preview/
+reel-ep1/*.wav
+reel-ep1/*.mp4
+reel-ep1/audio/pad_*
+reel-ep1/audio/list.txt
+reel-ep1/frames.txt
+reel-ep1/avatar.log
