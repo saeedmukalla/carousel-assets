@@ -82,6 +82,7 @@ function ease(x){x=Math.min(1,Math.max(0,x));return 1-Math.pow(1-x,3)}
 function build(){
   let t=0; const body=document.body;
   SCENES.forEach((s,i)=>{
+    if(DUR[s.id+'_voiced']!==0 && !['yem','cta'].includes(s.id)) s.els.forEach(e=>e.t=e.t/1.12);
     s.start=t; s.len=LEAD+DUR[s.id]+0.35; t+=s.len;
     const d=document.createElement('div'); d.className='scene '+s.theme+(s.cover?' cover':'')+(s.outro?' outro':'')+(s.loop?' loop':'');
     let html='';
