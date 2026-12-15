@@ -9,3 +9,10 @@ reel-ep1/audio/list.txt
 reel-ep1/frames.txt
 reel-ep1/avatar.log
 reel-ep1/audio_orig/
+reel-ep2/frames/
+reel-ep2/stills/
+reel-ep2/chk/
+reel-ep2/*.wav
+reel-ep2/*.mp4
+reel-ep2/frames.txt
+reel-ep2/avatar.log
