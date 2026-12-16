@@ -11,13 +11,16 @@ html,body{width:1080px;height:1920px;overflow:hidden;font-family:Tajawal,'Noto C
 .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(216,177,90,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(216,177,90,.05) 1px,transparent 1px);background-size:60px 60px}
 .tag{position:absolute;top:150px;right:80px;border:3px solid;border-radius:50px;padding:8px 30px 4px;font-size:34px;font-weight:800}
 .handle{position:absolute;top:162px;left:80px;font-size:32px;font-weight:700;direction:ltr}
-.t{position:absolute;left:50px;right:50px;text-align:center;font-weight:900;line-height:1.25}
+.t{position:absolute;left:40px;right:40px;text-align:center;font-weight:900;line-height:1.25}
+#st div{font-weight:900!important}
+.navy ~ div .t,.navy ~ div div{text-shadow:0 5px 0 rgba(0,0,0,.45)}
+.cream ~ div .t{text-shadow:0 4px 0 rgba(168,68,42,.15)}
 .gold{color:#D8B15A}.terra{color:#A8442A}
 .note{position:absolute;bottom:70px;left:0;right:0;text-align:center;font-size:30px;font-weight:700;opacity:.7}
 svg{position:absolute;left:0;top:0}
 .pill{display:inline-block;font-size:48px;font-weight:800;padding:16px 36px;border-radius:26px}
 .ep{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
-</style></head><body><div id="st"></div>
+</style></head><body><div id="pre" style="position:absolute;inset:0;overflow:hidden"><img src="pose_card.png" style="position:absolute;left:0;top:0;width:756px;opacity:0.001"><img src="pose_cool.png" style="position:absolute;left:0;top:0;width:756px;opacity:0.001"><img src="pose_shock.png" style="position:absolute;left:0;top:0;width:756px;opacity:0.001"><img src="pose_think.png" style="position:absolute;left:0;top:0;width:756px;opacity:0.001"><img src="pose_sleep.png" style="position:absolute;left:0;top:0;width:756px;opacity:0.001"><img src="body.png" style="position:absolute;left:0;top:0;width:756px;opacity:0.001"><img src="armL.png" style="position:absolute;left:0;top:0;width:756px;opacity:0.001"><img src="armR.png" style="position:absolute;left:0;top:0;width:756px;opacity:0.001"></div><div id="st"></div>
 <script>
 const W=1080,H=1920,TOTAL=45;
 const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
@@ -26,7 +29,7 @@ const eo=x=>1-Math.pow(1-x,3);
 const back=x=>{const c=1.70158,c3=c+1;return 1+c3*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
 const pop=(t,a,d=.35)=>t<a?0:(t>a+d?1:back((t-a)/d));
 const fade=(t,a,d=.3)=>eo(prog(t,a,d));
-const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const ar=n=>String(n);
 const money=n=>ar(Math.round(n).toLocaleString('en-US'));
 
 // ---------- characters ----------
@@ -122,11 +125,12 @@ const avatar=(x,y,w,bob,t)=>`<img src="avatar_c.png" style="position:absolute;le
 
 
 // ---- Akboor (Gemini art) ----
+function ENT(e){if(e<0||e>0.7)return {};const hop=e<.3?Math.sin(e/.3*Math.PI)*45:0;const sq=e>=.3?1-0.07*Math.sin((e-.3)/.4*Math.PI)*Math.exp(-(e-.3)*3):1;return {hop,sq};}
 function ak(pose,x,yF,h,o={}){
-  const {rot=0,hop=0,sc=1,breath=0,armL=0,armR=0,flip=0,op=1}=o;
+  const {rot=0,hop=0,sc=1,breath=0,armL=0,armR=0,flip=0,op=1,sq=1}=o;
   const k=h/1215, w=756*k, H=1344*k, by=1290*k;
   const b=1+0.012*Math.sin(breath*2*Math.PI/2.6);
-  const tf=`translate(0px,${-hop}px) rotate(${rot}deg) scale(${(flip?-1:1)*sc},${sc*b})`;
+  const tf=`translate(0px,${-hop}px) rotate(${rot}deg) scale(${(flip?-1:1)*sc*(2-sq)},${sc*b*sq})`;
   const wrap=(inner)=>`<div style="position:absolute;left:${x-378*k}px;top:${yF-by}px;width:${w}px;height:${H}px;transform:${tf};transform-origin:${378*k}px ${by}px;opacity:${op}">${inner}</div>`;
   const im=(f,ex='')=>`<img src="${f}" style="position:absolute;left:0;top:0;width:${w}px;height:${H}px;${ex}">`;
   if(pose==='rig') return wrap(im('armL.png',`transform:rotate(${armL}deg);transform-origin:${212*k}px ${540*k}px`)+im('armR.png',`transform:rotate(${-armR}deg);transform-origin:${546*k}px ${540*k}px`)+im('body.png'));
@@ -143,69 +147,68 @@ const S=[
  {id:'pay',a:31,b:39,bg:'navy'},
  {id:'cta',a:39,b:45,bg:'cream'},
 ];
-function head(bg,tag='عكبور | الحلقة ١'){return `<div class="tag" style="border-color:${bg==='cream'?'#A8442A':'#D8B15A'};color:${bg==='cream'?'#A8442A':'#D8B15A'}">${tag}</div><div class="handle" style="color:${bg==='cream'?'#8A6A45':'#9FB0CF'}">@mr.3kbari</div>`}
+function head(bg,tag='عكبور | الحلقة 1'){return `<div class="tag" style="border-color:${bg==='cream'?'#A8442A':'#D8B15A'};color:${bg==='cream'?'#A8442A':'#D8B15A'}">${tag}</div><div class="handle" style="color:${bg==='cream'?'#8A6A45':'#9FB0CF'}">@mr.3kbari</div>`}
 function T(top,size,html,op=1,sc=1,extra=''){return `<div class="t" style="top:${top}px;font-size:${size}px;opacity:${op};transform:scale(${sc});${extra}">${html}</div>`}
 function render(t){
   const sc=S.find(s=>t>=s.a&&t<s.b)||S[S.length-1]; const lt=t-sc.a; let h='',svg='',C='';
   const note=`<div class="note">* الأرقام مثال توضيحي</div>`;
   if(sc.id==='hook'){
     const fall=eo(prog(lt,0,1.3));
-    C+= lt>1.2? ak('card',560,1800,1150,{sc:pop(t,sc.a+1.2,.3)*.1+.9,rot:Math.sin(lt*10)*2,breath:t}) : ak('rig',540,1800,1150,{armL:15+lt*20,armR:15+lt*20,breath:t});
+    C+= lt>1.2? ak('card',560,1800,1150,{...ENT(lt-1.2),rot:Math.sin(t*2*Math.PI/3)*1.2,breath:t}) : ak('rig',540,1800,1150,{armL:Math.min(22,lt*25),armR:Math.min(22,lt*25),rot:Math.sin(t*2*Math.PI/3)*1.2,breath:t});
     if(lt<=1.3){svg+=`<g transform="translate(${60+fall*80+Math.sin(lt*5)*30} ${450+fall*620})"><path d="M-170 -160 Q0 -330 170 -160 Z" fill="#A8442A" stroke="#2A1F16" stroke-width="6"/><path d="M-170 -160 L-60 20 M170 -160 L60 20 M0 -230 L0 20" stroke="#2A1F16" stroke-width="4"/>${cardSVG(-150,10,.8,0,1)}</g>`}
-    h+=T(250,104,`<span class="terra">٣٠,٠٠٠</span> ريال…`)+T(380,104,`هدية؟ 🎁`,1,1+0.05*Math.sin(lt*6));
+    h+=T(250,127,`<span class="terra">30,000</span> ريال…`)+T(400,104,`هدية؟ 🎁`,1,1+0.05*Math.sin(lt*6));
   }
   if(sc.id==='lead'){
     const gl=eo(prog(lt,1.2,.6));
-    C+= gl>.5? ak('cool',540,1800,1150,{sc:.92+.08*pop(t,sc.a+1.5,.3),breath:t,rot:Math.sin(lt*1.5)*1.5}) : ak('card',540,1800,1150,{breath:t});
+    C+= lt>1.4? ak('cool',540,1800,1150,{...ENT(lt-1.4),rot:Math.sin(t*2*Math.PI/3)*1.2,breath:t}) : ak('card',540,1800,1150,{rot:Math.sin(t*2*Math.PI/3)*1.2,breath:t});
     
-    h+=T(270,76,`بطاقة <span class="gold">ائتمانية</span>`,fade(t,sc.a+.1))
-     +T(380,62,`الحد: <span class="gold">٣٠,٠٠٠ ريال</span>`,fade(t,sc.a+.4))
+    h+=T(270,93,`بطاقة <span class="gold">ائتمانية</span>`,fade(t,sc.a+.1))
+     +T(400,62,`الحد: <span class="gold">30,000 ريال</span>`,fade(t,sc.a+.4))
      +T(470,62,`+ كاش باك ✨`,fade(t,sc.a+.7));
-    if(lt>2.2){const p=pop(t,sc.a+2.2);h+=`<div style="position:absolute;left:70px;top:600px;transform:scale(${p});transform-origin:center;background:#D8B15A;color:#15213A;border-radius:40px;padding:14px 30px;font-size:52px;font-weight:900;border:5px solid #2A1F16">💡 أنا ذكي!</div>`}
-    if(lt>2.8) h+=`<div style="position:absolute;left:70px;top:720px;font-size:44px;font-weight:800;color:#9FB0CF;opacity:${fade(t,sc.a+2.8)}">«بصرف… وأربح»</div>`;
+    if(lt>2.2){const p=pop(t,sc.a+2.2);h+=`<div style="position:absolute;left:70px;top:600px;transform:scale(${p});transform-origin:center;background:#D8B15A;color:#15213A;border-radius:40px;padding:14px 30px;font-size:63px;font-weight:900;border:5px solid #2A1F16">💡 أنا ذكي!</div>`}
+    if(lt>2.8) h+=`<div style="position:absolute;left:70px;top:720px;font-size:54px;font-weight:800;color:#9FB0CF;opacity:${fade(t,sc.a+2.8)}">«بصرف… وأربح»</div>`;
         h+=note;
   }
   if(sc.id==='spend'){
     const steps=[[0.4,'📱','جوال جديد',22000],[2.6,'✈️','سفرة',10000],[4.8,'🍖','عزايم',0]];
     let lim=30000; steps.forEach(([a,,,v],i)=>{const prev=i?steps[i-1][3]:30000; if(lt>a) lim=prev+(v-prev)*eo(prog(lt,a+.25,.8));});
     const beep=steps.some(([a])=>lt>a&&lt<a+.3);
-    C+=ak('card',300,1800,1000,{rot:Math.sin(lt*7)*3,hop:Math.abs(Math.sin(lt*7))*18,breath:t});
+    C+=ak('card',300,1800,1000,{hop:[0.4,2.6,4.8].reduce((h,a)=>h+((lt>a&&lt<a+.45)?Math.sin((lt-a)/.45*Math.PI)*45:0),0),rot:Math.sin(t*2*Math.PI/3)*1.2,breath:t});
     svg+=`<g transform="translate(540 330)"><rect x="-380" y="0" width="760" height="190" rx="36" fill="rgba(255,255,255,.07)" stroke="${lim<5000?'#E05A47':'#D8B15A'}" stroke-width="6"/></g>`;
-    h+=T(350,46,`المتبقي من الحد`,1,1,'color:#9FB0CF');
-    h+=T(410,96,`${money(lim)} <span style="font-size:56px">ريال</span>`,1,beep?1.06:1,`color:${lim<5000?'#E05A47':'#D8B15A'}`);
+    h+=T(350,56,`المتبقي من الحد`,1,1,'color:#9FB0CF');
+    h+=T(410,117,`${money(lim)} <span style="font-size:68px">ريال</span>`,1,beep?1.06:1,`color:${lim<5000?'#E05A47':'#D8B15A'}`);
     steps.forEach(([a,em,lab],i)=>{ if(lt>a){const p=pop(t,sc.a+a);
-      h+=`<div style="position:absolute;left:${560+ (i%2)*90}px;top:${640+i*270}px;transform:scale(${p});display:flex;align-items:center;gap:20px;direction:rtl"><span style="font-size:150px">${em}</span><span style="font-size:64px;font-weight:900">${lab}</span></div>`;
-      if(lt<a+.35) h+=`<div style="position:absolute;left:120px;top:1050px;font-size:70px;font-weight:900;color:#7EE08A;transform:rotate(-10deg) scale(${p})">بيب ✔</div>`;}});
-    steps.forEach(([a])=>{for(let k=0;k<5;k++){const cp=lt-a-k*.06;if(cp>0&&cp<.9){h+=`<div style="position:absolute;left:${180+k*30+cp*(120+k*40)}px;top:${1180-cp*420+cp*cp*380}px;font-size:60px;opacity:${1-cp/.9}">🪙</div>`}}});
-    if(lt>6.4) h+=`<div style="position:absolute;bottom:170px;left:40px;right:40px;text-align:center;font-size:60px;font-weight:900;transform:scale(${pop(t,sc.a+6.4)})">والبطاقة ولا مرة قالت <span class="gold">لا</span> 😎</div>`;
+      h+=`<div style="position:absolute;left:${500+(i%2)*40}px;top:${640+i*270}px;transform:scale(${p});display:flex;align-items:center;gap:20px;direction:rtl;white-space:nowrap"><span style="font-size:183px">${em}</span><span style="font-size:78px;font-weight:900">${lab}</span></div>`;
+      if(lt<a+.35) h+=`<div style="position:absolute;left:120px;top:1050px;font-size:85px;font-weight:900;color:#7EE08A;transform:rotate(-10deg) scale(${p})">بيب ✔</div>`;}});
+    if(lt>6.4) h+=`<div style="position:absolute;bottom:170px;left:40px;right:40px;text-align:center;font-size:73px;font-weight:900;transform:scale(${pop(t,sc.a+6.4)})">والبطاقة ولا مرة قالت <span class="gold">لا</span> 😎</div>`;
     h+=note;
   }
   if(sc.id==='env'){
     const fly=eo(prog(lt,.7,.7)); const hit=lt>1.4;
-    h+=T(300,84,`آخر الشهر…`,fade(t,sc.a));
-    C+= hit? `<div style="position:absolute;inset:0;transform:translateX(${lt<2.1?Math.sin(lt*60)*12:0}px)">${ak('shock',540,1800,1150,{sc:.95+.05*pop(t,sc.a+1.4,.25),breath:t})}</div>` : ak('cool',540,1800,1150,{breath:t,rot:Math.sin(lt*2)*2});
+    h+=T(300,102,`آخر الشهر…`,fade(t,sc.a));
+    C+= hit? `<div style="position:absolute;inset:0;transform:translateX(${lt<2.0?Math.sin(lt*50)*10*(2.0-lt)/0.6:0}px)">${ak('shock',540,1800,1150,{...ENT(lt-1.4),breath:t})}</div>` : ak('cool',540,1800,1150,{rot:Math.sin(t*2*Math.PI/3)*1.2,breath:t});
     if(lt>.7&&lt<1.5){svg+=`<g transform="translate(${1250-fly*690} ${500+fly*560}) rotate(${-30+fly*400})"><rect x="-120" y="-80" width="240" height="160" rx="10" fill="#fff" stroke="#2A1F16" stroke-width="6"/><path d="M-120 -80 L0 10 L120 -80" stroke="#2A1F16" stroke-width="6" fill="none"/></g>`}
-    if(hit){h+=`<div style="position:absolute;top:470px;width:100%;text-align:center;transform:scale(${pop(t,sc.a+1.4)})"><span class="pill" style="background:#fff;color:#15213A;font-size:66px">📩 كشف الحساب</span></div>`;
-      h+=`<div style="position:absolute;left:40px;top:640px;font-size:90px;font-weight:900;color:#F2C230;transform:scale(${pop(t,sc.a+1.4)}) rotate(-12deg)">بووم!</div>`}
+    if(hit){h+=`<div style="position:absolute;top:470px;width:100%;text-align:center;transform:scale(${pop(t,sc.a+1.4)})"><span class="pill" style="background:#fff;color:#15213A;font-size:81px">📩 كشف الحساب</span></div>`;
+      h+=`<div style="position:absolute;left:40px;top:640px;font-size:110px;font-weight:900;color:#F2C230;transform:scale(${pop(t,sc.a+1.4)}) rotate(-12deg)">بووم!</div>`}
     h+=note;
   }
   if(sc.id==='two'){
     const p1=pop(t,sc.a+.3),p2=pop(t,sc.a+2.2);
-    h+=T(270,70,`فيه <span class="gold">رقمين</span> 👇`,fade(t,sc.a));
-    svg+=numChar({x:300,y:820,s:p1,label:'المبلغ الإجمالي',val:'٣٠,٠٠٠',mood:'angry',col:'#E4E8EF'});
-    svg+=numChar({x:790,y:860,s:p2*.8,label:'الحد الأدنى',val:'١,٥٠٠',mood:'happy',col:'#F7DE8A',wave:lt>4.5?lt:0,wink:Math.floor(lt*1.2)%2&&lt>3});
-    if(lt>1.2) h+=`<div style="position:absolute;top:1150px;left:40px;width:520px;text-align:center;font-size:42px;font-weight:800;line-height:1.35;opacity:${fade(t,sc.a+1.2)}">تسدّده كامل في وقته<br><span class="gold">= ولا ريال زيادة ✅</span></div>`;
-    if(lt>3.2) h+=`<div style="position:absolute;top:1150px;left:560px;width:480px;text-align:center;font-size:42px;font-weight:800;line-height:1.35;opacity:${fade(t,sc.a+3.2)}">صغير ولطيف…<br><span class="gold">٥٪ بس 😉</span></div>`;
-    if(lt>4.5) h+=`<div style="position:absolute;left:700px;top:480px;font-size:54px;font-weight:900;background:#fff;color:#15213A;border-radius:30px;padding:10px 26px;transform:scale(${pop(t,sc.a+4.5)})">تعال… تعال 😉</div>`;
-    C+=ak('rig',540,1880,560,{armL:lt<5.5?40+Math.sin(lt*3)*10:10,armR:lt>5.5?45+Math.sin(lt*8)*12:10,rot:lt>5.5?3:-3,breath:t});
+    h+=T(270,85,`فيه <span class="gold">رقمين</span> 👇`,fade(t,sc.a));
+    svg+=numChar({x:300,y:820,s:p1,label:'المبلغ الإجمالي',val:'30,000',mood:'angry',col:'#E4E8EF'});
+    svg+=numChar({x:790,y:860,s:p2*.8,label:'الحد الأدنى',val:'1,500',mood:'happy',col:'#F7DE8A',wave:lt>4.5?lt:0,wink:Math.floor(lt*1.2)%2&&lt>3});
+    if(lt>1.2) h+=`<div style="position:absolute;top:1150px;left:40px;width:520px;text-align:center;font-size:51px;font-weight:800;line-height:1.35;opacity:${fade(t,sc.a+1.2)}">تسدّده كامل في وقته<br><span class="gold">= ولا ريال زيادة ✅</span></div>`;
+    if(lt>3.2) h+=`<div style="position:absolute;top:1150px;left:560px;width:480px;text-align:center;font-size:51px;font-weight:800;line-height:1.35;opacity:${fade(t,sc.a+3.2)}">صغير ولطيف…<br><span class="gold">5% بس 😉</span></div>`;
+    if(lt>4.5) h+=`<div style="position:absolute;left:560px;top:470px;white-space:nowrap;font-size:66px;font-weight:900;background:#fff;color:#15213A;border-radius:30px;padding:10px 26px;transform:scale(${pop(t,sc.a+4.5)})">تعال… تعال 😉</div>`;
+    C+=ak('cool',540,1880,560,{rot:Math.sin(t*2*Math.PI/3)*1.2,breath:t});
     h+=note;
   }
   if(sc.id==='q'){
     const lk=Math.sin(lt*5);
-    C+=ak('think',540,1800,1150,{rot:lk*2.5,breath:t});
+    C+=ak('think',540,1800,1150,{...ENT(lt),rot:Math.sin(t*2*Math.PI/3)*1.2,breath:t});
     h+=`<div style="position:absolute;top:520px;left:60px;font-size:${220+20*Math.sin(lt*8)}px;font-weight:900;color:#D8B15A">؟</div>`;
-    h+=T(270,82,`أي رقم <span class="gold">تختار</span>؟ 🤔`,fade(t,sc.a));
-    h+=`<div style="position:absolute;top:900px;left:60px;font-size:46px;font-weight:900;opacity:.9">٣٠,٠٠٠ 😠</div><div style="position:absolute;top:900px;right:60px;font-size:46px;font-weight:900;color:#F7DE8A">😉 ١,٥٠٠</div>`;
+    h+=T(270,100,`أي رقم <span class="gold">تختار</span>؟ 🤔`,fade(t,sc.a));
+    h+=`<div style="position:absolute;top:900px;left:60px;font-size:56px;font-weight:900;opacity:.9">30,000 😠</div><div style="position:absolute;top:900px;right:60px;font-size:56px;font-weight:900;color:#F7DE8A">😉 1,500</div>`;
     h+=note;
   }
   if(sc.id==='pay'){
@@ -213,28 +216,28 @@ function render(t){
     const peek=eo(prog(lt,1.2,1));
     svg+=bank({x:820,y:1500+ (1-peek)*900,s:.85,smile,calc:sleep?fade(t,sc.a+5):0,brow:sleep?1:.4});
     if(!sleep){
-      C+=ak('cool',320,1800,1000,{rot:Math.sin(lt*9)*8,hop:Math.abs(Math.sin(lt*9))*30,breath:t});
-      for(let k=0;k<6;k++){const mp=(lt-1.4-k*.45);if(mp>0&&mp<1.2){const q=eo(mp/1.2);h+=`<div style="position:absolute;left:${380+q*380}px;top:${1250-Math.sin(q*Math.PI)*300-q*50}px;font-size:90px;opacity:${1-q*.6};transform:rotate(${q*360}deg)">💸</div>`}}
-      h+=`<div style="position:absolute;top:290px;width:100%;text-align:center;transform:scale(${pop(t,sc.a+.2)})"><span class="pill" style="background:#2E7D4F;color:#fff;font-size:58px">✅ تم دفع الحد الأدنى</span></div>`;
-      h+=T(440,48,`«البنك طيب… ما يبغى يضغط علي» 😌`,fade(t,sc.a+.8),1,'color:#9FB0CF');
+      C+=ak('cool',320,1800,1000,{...ENT(lt),rot:Math.sin(lt*2*Math.PI*1.2)*4,hop:Math.abs(Math.sin(lt*Math.PI*1.2))*16,breath:t});
+      for(let k=0;k<6;k++){const mp=(lt-1.4-k*.45);if(mp>0&&mp<1.2){const q=eo(mp/1.2);h+=`<div style="position:absolute;left:${380+q*380}px;top:${1250-Math.sin(q*Math.PI)*300-q*50}px;font-size:110px;opacity:${1-q*.6};transform:rotate(${q*360}deg)">💸</div>`}}
+      h+=`<div style="position:absolute;top:290px;width:100%;text-align:center;transform:scale(${pop(t,sc.a+.2)})"><span class="pill" style="background:#2E7D4F;color:#fff;font-size:71px">✅ تم دفع الحد الأدنى</span></div>`;
+      h+=T(440,59,`«البنك طيب… ما يبغى يضغط علي» 😌`,fade(t,sc.a+.8),1,'color:#9FB0CF');
     } else {
       C+=`<img src="pose_sleep.png" style="position:absolute;left:-60px;top:${1820-1021*0.95}px;width:${756*0.95}px;transform:translateY(${Math.sin(lt*2)*4}px)">`;
-      h+=T(300,64,`ونام <span class="gold">مرتاح</span>… 😴`,fade(t,sc.a+4.6));
-      h+=T(420,64,`والبنك؟ يحسب 😏`,fade(t,sc.a+5.6),1,'color:#D8B15A');
+      h+=T(300,78,`ونام <span class="gold">مرتاح</span>… 😴`,fade(t,sc.a+4.6));
+      h+=T(420,78,`والبنك؟ يحسب 😏`,fade(t,sc.a+5.6),1,'color:#D8B15A');
     }
     h+=note;
   }
   if(sc.id==='cta'){
-    h+=T(270,92,`أغلى قرار<br>في حياته… 😬`,fade(t,sc.a));
-    h+=`<div style="position:absolute;top:560px;width:100%;text-align:center;transform:scale(${pop(t,sc.a+1)})"><span class="pill" style="background:#A8442A;color:#fff;font-size:60px">الحلقة ٢ قريباً 👀</span></div>`;
-    h+=`<div style="position:absolute;top:740px;left:70px;right:70px;text-align:center;font-size:58px;font-weight:900;line-height:1.4;opacity:${fade(t,sc.a+1.8)}">وأنت؟ تدفع <span class="terra">الإجمالي</span><br>ولا <span class="terra">الحد الأدنى</span>؟</div>`;
-    h+=`<div style="position:absolute;top:960px;width:100%;text-align:center;font-size:48px;font-weight:800;opacity:${fade(t,sc.a+2.4)}">اكتبها بالتعليقات 👇</div>`;
-    h+=`<div style="position:absolute;top:1060px;width:100%;text-align:center;font-size:46px;font-weight:800;opacity:${fade(t,sc.a+3)}">أرسلها لعكبور اللي تعرفه 😂📤</div>`;
-    C+=ak('rig',300,1880+(1-fade(t,sc.a+.4,.6))*700,800,{armR:lt>1?130+Math.sin(lt*10)*15:10,armL:8,breath:t});
+    h+=T(270,112,`أغلى قرار<br>في حياته… 😬`,fade(t,sc.a));
+    h+=`<div style="position:absolute;top:560px;width:100%;text-align:center;transform:scale(${pop(t,sc.a+1)})"><span class="pill" style="background:#A8442A;color:#fff;font-size:73px">الحلقة 2 قريباً 👀</span></div>`;
+    h+=`<div style="position:absolute;top:740px;left:70px;right:70px;text-align:center;font-size:71px;font-weight:900;line-height:1.4;opacity:${fade(t,sc.a+1.8)}">وأنت؟ تدفع <span class="terra">الإجمالي</span><br>ولا <span class="terra">الحد الأدنى</span>؟</div>`;
+    h+=`<div style="position:absolute;top:960px;width:100%;text-align:center;font-size:59px;font-weight:800;opacity:${fade(t,sc.a+2.4)}">اكتبها بالتعليقات 👇</div>`;
+    h+=`<div style="position:absolute;top:1060px;width:100%;text-align:center;font-size:56px;font-weight:800;opacity:${fade(t,sc.a+3)}">أرسلها لعكبور اللي تعرفه 😂📤</div>`;
+    C+=ak('card',320,1880+(1-fade(t,sc.a+.4,.6))*700,820,{rot:Math.sin(t*2*Math.PI/3)*1.2,breath:t});
     svg+=bank({x:850,y:1880,s:.55,smile:1.2,brow:1});
   }
   const z=1+0.03*lt/(sc.b-sc.a), fl=lt<0.22&&sc.a>0?(1-lt/0.22):0;
-  document.getElementById('st').innerHTML=`<div class="bg ${sc.bg}">${sc.bg==='navy'?'<div class="grid"></div>':''}</div><div style="position:absolute;inset:0;transform:scale(${z});transform-origin:50% 60%"><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${DEFS}${svg}</svg>${C}${h}</div>${head(sc.bg)}<div style="position:absolute;inset:0;background:#F7DE8A;opacity:${fl*.55};pointer-events:none"></div>`;
+  document.getElementById('st').innerHTML=`<div class="bg ${sc.bg}">${sc.bg==='navy'?'<div class="grid"></div>':''}</div><div style="position:absolute;inset:0;color:${sc.bg==='navy'?'#EEF1F7':'#3D2E1F'};transform:scale(${z});transform-origin:50% 60%"><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${DEFS}${svg}</svg>${C}${h}</div><div style="position:absolute;inset:0;color:${sc.bg==='navy'?'#EEF1F7':'#3D2E1F'}">${head(sc.bg)}</div><div style="position:absolute;inset:0;background:#F7DE8A;opacity:${fl*.55};pointer-events:none"></div>`;
 }
 window.render=render; window.TOTAL=TOTAL;
 </script></body></html>
