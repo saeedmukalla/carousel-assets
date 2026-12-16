@@ -1,0 +1,7 @@
+frames/
+stills/
+*.mp4
+*.wav
+chk*.png
+sheet.png
+render.log

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;font-family:Tajawal,'Noto Color Emoji',sans-serif}
+#st{position:absolute;inset:0}
+.bg{position:absolute;inset:0}
+.cream{background:radial-gradient(ellipse at 50% 30%,#F3E7CF 0%,#EAD9B8 100%);color:#3D2E1F}
+.navy{background:radial-gradient(ellipse at 50% 25%,#1d2d4f 0%,#15213A 60%,#0f1830 100%);color:#EEF1F7}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(216,177,90,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(216,177,90,.05) 1px,transparent 1px);background-size:60px 60px}
+.tag{position:absolute;top:150px;right:80px;border:3px solid;border-radius:50px;padding:8px 30px 4px;font-size:34px;font-weight:800}
+.handle{position:absolute;top:162px;left:80px;font-size:32px;font-weight:700;direction:ltr}
+.t{position:absolute;left:50px;right:50px;text-align:center;font-weight:900;line-height:1.25}
+.gold{color:#D8B15A}.terra{color:#A8442A}
+.note{position:absolute;bottom:70px;left:0;right:0;text-align:center;font-size:30px;font-weight:700;opacity:.7}
+svg{position:absolute;left:0;top:0}
+.pill{display:inline-block;font-size:48px;font-weight:800;padding:16px 36px;border-radius:26px}
+.ep{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
+</style></head><body><div id="st"></div>
+<script>
+const W=1080,H=1920,TOTAL=45;
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const prog=(t,a,d)=>cl((t-a)/d);
+const eo=x=>1-Math.pow(1-x,3);
+const back=x=>{const c=1.70158,c3=c+1;return 1+c3*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const pop=(t,a,d=.35)=>t<a?0:(t>a+d?1:back((t-a)/d));
+const fade=(t,a,d=.3)=>eo(prog(t,a,d));
+const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const money=n=>ar(Math.round(n).toLocaleString('en-US'));
+
+// ---------- characters ----------
+function akboor(o){ // origin feet centre
+  const {x,y,s=1,rot=0,glasses=0,eyes='n',mouth='smile',armL=20,armR=-20,card=0,look=0,shake=0,sweat=0}=o;
+  const sx=shake?Math.sin(shake*60)*10:0;
+  let e='';
+  const ex=[-55,55], ey=-525, lx=look*14;
+  if(eyes==='n') e=ex.map(X=>`<ellipse cx="${X}" cy="${ey}" rx="26" ry="32" fill="#fff" stroke="#2A1F16" stroke-width="5"/><circle cx="${X+lx}" cy="${ey+4}" r="13" fill="#2A1F16"/>`).join('');
+  if(eyes==='star') e=ex.map(X=>`<text x="${X}" y="${ey+24}" font-size="74" text-anchor="middle" fill="#F2C230" stroke="#2A1F16" stroke-width="3">★</text>`).join('');
+  if(eyes==='closed') e=ex.map(X=>`<path d="M${X-26} ${ey} Q${X} ${ey+22} ${X+26} ${ey}" stroke="#2A1F16" stroke-width="7" fill="none" stroke-linecap="round"/>`).join('');
+  if(eyes==='wide') e=ex.map(X=>`<circle cx="${X}" cy="${ey}" r="34" fill="#fff" stroke="#2A1F16" stroke-width="5"/><circle cx="${X}" cy="${ey}" r="9" fill="#2A1F16"/>`).join('');
+  let g='';
+  if(glasses>0){const gy=ey-(1-glasses)*260;g=`<g opacity="${cl(glasses*2)}"><rect x="-108" y="${gy-30}" width="94" height="62" rx="18" fill="#111"/><rect x="14" y="${gy-30}" width="94" height="62" rx="18" fill="#111"/><rect x="-16" y="${gy-12}" width="32" height="10" fill="#111"/><path d="M-90 ${gy-18} l30 0" stroke="#fff" stroke-width="7" opacity=".5"/><path d="M32 ${gy-18} l30 0" stroke="#fff" stroke-width="7" opacity=".5"/></g>`}
+  const my=-440; let m='';
+  if(mouth==='smile') m=`<path d="M-50 ${my} Q0 ${my+45} 50 ${my}" stroke="#2A1F16" stroke-width="8" fill="none" stroke-linecap="round"/>`;
+  if(mouth==='grin') m=`<path d="M-62 ${my-6} Q0 ${my+80} 62 ${my-6} Z" fill="#7A2E1E" stroke="#2A1F16" stroke-width="6"/><path d="M-50 ${my} L50 ${my}" stroke="#fff" stroke-width="12"/>`;
+  if(mouth==='o') m=`<ellipse cx="0" cy="${my+12}" rx="24" ry="30" fill="#7A2E1E" stroke="#2A1F16" stroke-width="6"/>`;
+  if(mouth==='flat') m=`<path d="M-40 ${my+10} L40 ${my+10}" stroke="#2A1F16" stroke-width="8" stroke-linecap="round"/>`;
+  const arm=(side,ang)=>{const sx0=side*120;return `<g transform="rotate(${ang*side} ${sx0} -360)"><path d="M${sx0} -360 L${sx0+side*40} -150" stroke="#F7F7F2" stroke-width="64" stroke-linecap="round"/><path d="M${sx0} -360 L${sx0+side*40} -150" stroke="#2A1F16" stroke-width="72" stroke-linecap="round" opacity="0"/><circle cx="${sx0+side*40}" cy="-130" r="34" fill="#E9B98C" stroke="#2A1F16" stroke-width="6"/>${(side===-1&&card)?cardSVG(sx0+side*40-70,-230,.55,-15):''}</g>`};
+  const sw=sweat?`<path d="M130 -600 q18 30 0 46 q-18 -16 0 -46z" fill="#7EC8F2" stroke="#2A1F16" stroke-width="4" opacity="${sweat}"/>`:'';
+  return `<g transform="translate(${x+sx} ${y}) rotate(${rot}) scale(${s})">
+  <ellipse cx="0" cy="6" rx="170" ry="26" fill="#000" opacity=".18"/>
+  ${arm(1,armR)}
+  <path d="M-150 0 L-115 -385 Q0 -410 115 -385 L150 0 Z" fill="#F7F7F2" stroke="#2A1F16" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M0 -385 L0 -250" stroke="#C9C9C0" stroke-width="5"/><circle cx="0" cy="-300" r="6" fill="#C9C9C0"/>
+  ${arm(-1,armL)}
+  <path d="M-185 -470 Q-190 -330 -120 -330 L120 -330 Q190 -330 185 -470 Z" fill="url(#shm)" stroke="#2A1F16" stroke-width="6"/>
+  <circle cx="0" cy="-515" r="150" fill="#E9B98C" stroke="#2A1F16" stroke-width="7"/>
+  <path d="M-185 -480 Q-170 -700 0 -712 Q170 -700 185 -480 Q120 -600 0 -606 Q-120 -600 -185 -480 Z" fill="url(#shm)" stroke="#2A1F16" stroke-width="6"/>
+  <ellipse cx="0" cy="-640" rx="135" ry="26" fill="none" stroke="#111" stroke-width="16"/>
+  <circle cx="-150" cy="-500" r="20" fill="#E9B98C" stroke="#2A1F16" stroke-width="5"/><circle cx="150" cy="-500" r="20" fill="#E9B98C" stroke="#2A1F16" stroke-width="5"/>
+  <path d="M-12 -505 Q0 -478 14 -490" stroke="#B9875C" stroke-width="7" fill="none" stroke-linecap="round"/>
+  ${e}${g}
+  <path d="M-62 -462 Q-30 -490 0 -470 Q30 -490 62 -462 Q30 -455 0 -462 Q-30 -455 -62 -462Z" fill="#2A1F16"/>
+  ${m}${sw}
+  </g>`;
+}
+function cardSVG(x,y,s=1,r=0,glow=0){
+  return `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">
+  ${glow?`<rect x="-20" y="-20" width="420" height="270" rx="44" fill="#F2C230" opacity="${glow*.35}"/>`:''}
+  <rect x="0" y="0" width="380" height="230" rx="30" fill="url(#gld)" stroke="#2A1F16" stroke-width="6"/>
+  <rect x="40" y="70" width="70" height="54" rx="10" fill="#E8E2C8" stroke="#7a6a3a" stroke-width="3"/>
+  <text x="340" y="60" font-size="34" font-weight="900" text-anchor="end" fill="#2A1F16" font-family="Tajawal">ائتمانية</text>
+  <text x="40" y="190" font-size="30" font-weight="800" fill="#2A1F16" font-family="Tajawal" direction="ltr">**** 3000</text></g>`;
+}
+function bank(o){ // origin bottom centre
+  const {x,y,s=1,smile=.5,peek=1,calc=0,brow=0}=o;
+  const w=80+smile*120;
+  return `<g transform="translate(${x} ${y}) scale(${s})">
+  <rect x="-300" y="-60" width="600" height="60" fill="#C9CED8" stroke="#2A1F16" stroke-width="7"/>
+  <rect x="-270" y="-420" width="540" height="360" fill="#E4E8EF" stroke="#2A1F16" stroke-width="7"/>
+  ${[-200,-70,60,190].map(X=>`<rect x="${X}" y="-400" width="50" height="340" fill="#F4F6FA" stroke="#2A1F16" stroke-width="5"/>`).join('')}
+  <path d="M-320 -420 L0 -640 L320 -420 Z" fill="#D8B15A" stroke="#2A1F16" stroke-width="7" stroke-linejoin="round"/>
+  <text x="0" y="-445" font-size="54" font-weight="900" text-anchor="middle" fill="#2A1F16" font-family="Tajawal">البنك</text>
+  <rect x="-215" y="-370" width="430" height="250" rx="40" fill="#F4E9D2" stroke="#2A1F16" stroke-width="6"/><g transform="translate(0 -250)">
+   <path d="M-150 ${-80-brow*20} L-50 ${-60+brow*10}" stroke="#2A1F16" stroke-width="12" stroke-linecap="round"/>
+   <path d="M150 ${-80-brow*20} L50 ${-60+brow*10}" stroke="#2A1F16" stroke-width="12" stroke-linecap="round"/>
+   <ellipse cx="-100" cy="-20" rx="38" ry="${26-brow*8}" fill="#fff" stroke="#2A1F16" stroke-width="6"/><circle cx="-90" cy="-16" r="14" fill="#2A1F16"/>
+   <ellipse cx="100" cy="-20" rx="38" ry="${26-brow*8}" fill="#fff" stroke="#2A1F16" stroke-width="6"/><circle cx="110" cy="-16" r="14" fill="#2A1F16"/>
+   <path d="M${-w} 60 Q0 ${60+smile*90} ${w} ${40-smile*20}" stroke="#2A1F16" stroke-width="12" fill="none" stroke-linecap="round"/>
+  </g>
+  ${calc?`<g transform="translate(-440 -110) rotate(8)" opacity="${calc}"><rect x="0" y="0" width="150" height="200" rx="18" fill="#2A1F16"/><rect x="18" y="18" width="114" height="50" rx="6" fill="#B8E0A8"/><text x="124" y="56" font-size="34" font-weight="900" text-anchor="end" fill="#1d3b14" font-family="Tajawal">+$$</text>${[0,1,2].map(r=>[0,1,2].map(c=>`<rect x="${20+c*40}" y="${84+r*36}" width="30" height="26" rx="5" fill="#D8B15A"/>`).join('')).join('')}</g>`:''}
+  </g>`;
+}
+function numChar(o){ // centre
+  const {x,y,s=1,label,val,mood='angry',col='#E4E8EF',wave=0,wink=0}=o;
+  const eyes=mood==='angry'
+   ?`<path d="M-90 -20 L-40 0" stroke="#2A1F16" stroke-width="10" stroke-linecap="round"/><path d="M90 -20 L40 0" stroke="#2A1F16" stroke-width="10" stroke-linecap="round"/><circle cx="-60" cy="20" r="14" fill="#2A1F16"/><circle cx="60" cy="20" r="14" fill="#2A1F16"/>`
+   :`<circle cx="-60" cy="14" r="14" fill="#2A1F16"/>${wink?`<path d="M38 14 Q60 0 82 14" stroke="#2A1F16" stroke-width="9" fill="none" stroke-linecap="round"/>`:`<circle cx="60" cy="14" r="14" fill="#2A1F16"/>`}`;
+  const mouth=mood==='angry'?`<path d="M-50 90 Q0 55 50 90" stroke="#2A1F16" stroke-width="10" fill="none" stroke-linecap="round"/>`:`<path d="M-55 60 Q0 115 55 60" stroke="#2A1F16" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="-100" cy="62" r="18" fill="#F29A8A" opacity=".7"/><circle cx="100" cy="62" r="18" fill="#F29A8A" opacity=".7"/>`;
+  const handA=wave?Math.sin(wave*14)*25:0;
+  return `<g transform="translate(${x} ${y}) scale(${s})">
+  <rect x="-210" y="-240" width="420" height="440" rx="50" fill="${col}" stroke="#2A1F16" stroke-width="8"/>
+  <text x="0" y="-170" font-size="46" font-weight="900" text-anchor="middle" fill="#2A1F16" font-family="Tajawal">${label}</text>
+  <text x="0" y="-80" font-size="78" font-weight="900" text-anchor="middle" fill="#2A1F16" font-family="Tajawal">${val}</text>
+  <g transform="translate(0 0)">${eyes}${mouth}</g>
+  ${mood!=='angry'?`<g transform="rotate(${-30+handA} 210 0)"><path d="M210 0 L300 -80" stroke="#2A1F16" stroke-width="16" stroke-linecap="round"/><circle cx="305" cy="-86" r="26" fill="${col}" stroke="#2A1F16" stroke-width="7"/></g>`:`<path d="M-210 20 L-280 -40" stroke="#2A1F16" stroke-width="16" stroke-linecap="round"/><circle cx="-284" cy="-46" r="26" fill="${col}" stroke="#2A1F16" stroke-width="7"/>`}
+  </g>`;
+}
+const DEFS=`<defs><pattern id="shm" width="34" height="34" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="34" height="34" fill="#fff"/><rect width="34" height="9" fill="#C8302C"/><rect width="9" height="34" fill="#C8302C"/></pattern>
+<linearGradient id="gld" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7DE8A"/><stop offset=".5" stop-color="#D8B15A"/><stop offset="1" stop-color="#B8903A"/></linearGradient></defs>`;
+const avatar=(x,y,w,bob,t)=>`<img src="avatar_c.png" style="position:absolute;left:${x}px;top:${y+Math.sin(t*2*Math.PI/3.4)*bob}px;width:${w}px">`;
+
+// ---------- scenes ----------
+const S=[
+ {id:'hook',a:0,b:3,bg:'cream'},
+ {id:'lead',a:3,b:8,bg:'navy'},
+ {id:'spend',a:8,b:16,bg:'navy'},
+ {id:'env',a:16,b:19,bg:'navy'},
+ {id:'two',a:19,b:28,bg:'navy'},
+ {id:'q',a:28,b:31,bg:'navy'},
+ {id:'pay',a:31,b:39,bg:'navy'},
+ {id:'cta',a:39,b:45,bg:'cream'},
+];
+function head(bg,tag='عكبور | الحلقة ١'){return `<div class="tag" style="border-color:${bg==='cream'?'#A8442A':'#D8B15A'};color:${bg==='cream'?'#A8442A':'#D8B15A'}">${tag}</div><div class="handle" style="color:${bg==='cream'?'#8A6A45':'#9FB0CF'}">@mr.3kbari</div>`}
+function T(top,size,html,op=1,sc=1,extra=''){return `<div class="t" style="top:${top}px;font-size:${size}px;opacity:${op};transform:scale(${sc});${extra}">${html}</div>`}
+function render(t){
+  const sc=S.find(s=>t>=s.a&&t<s.b)||S[S.length-1]; const lt=t-sc.a; let h='',svg='';
+  const note=`<div class="note">* الأرقام مثال توضيحي</div>`;
+  if(sc.id==='hook'){
+    const fall=eo(prog(lt,0,1.3));
+    svg+=akboor({x:540,y:1720,s:1.05,eyes:lt>1.2?'star':'n',mouth:lt>1.2?'grin':'smile',armL:lt>1.2?-120:20,armR:lt>1.2?120:-20,card:lt>1.3?1:0,rot:lt>1.2?Math.sin(lt*10)*3:0});
+    if(lt<=1.3){svg+=`<g transform="translate(${60+fall*80+Math.sin(lt*5)*30} ${450+fall*620})"><path d="M-170 -160 Q0 -330 170 -160 Z" fill="#A8442A" stroke="#2A1F16" stroke-width="6"/><path d="M-170 -160 L-60 20 M170 -160 L60 20 M0 -230 L0 20" stroke="#2A1F16" stroke-width="4"/>${cardSVG(-150,10,.8,0,1)}</g>`}
+    h+=T(250,104,`<span class="terra">٣٠,٠٠٠</span> ريال…`)+T(380,104,`هدية؟ 🎁`,1,1+0.05*Math.sin(lt*6));
+    if(lt>1.25) h+=`<div style="position:absolute;top:640px;width:100%;text-align:center;font-size:110px;transform:scale(${pop(t,sc.a+1.25)})">✨🤩✨</div>`;
+  }
+  if(sc.id==='lead'){
+    const gl=eo(prog(lt,1.2,.6));
+    svg+=akboor({x:560,y:1700,s:1,glasses:gl,mouth:gl>.9?'grin':'smile',armL:-35,armR:-20,card:1});
+    svg+=cardSVG(110+0,600,0,0);
+    h+=T(270,76,`بطاقة <span class="gold">ائتمانية</span>`,fade(t,sc.a+.1))
+     +T(380,62,`الحد: <span class="gold">٣٠,٠٠٠ ريال</span>`,fade(t,sc.a+.4))
+     +T(470,62,`+ كاش باك ✨`,fade(t,sc.a+.7));
+    if(lt>2.2){const p=pop(t,sc.a+2.2);h+=`<div style="position:absolute;left:600px;top:640px;transform:scale(${p});transform-origin:center;background:#D8B15A;color:#15213A;border-radius:40px;padding:14px 30px;font-size:52px;font-weight:900;border:5px solid #2A1F16">💡 أنا ذكي!</div>`}
+    if(lt>2.8) h+=T(1760,44,`«بصرف… وأربح»`,fade(t,sc.a+2.8),1,'color:#9FB0CF');
+    h+=avatar(-40,1290+ (1-fade(t,sc.a+.3,.5))*400,340,6,t);
+    h+=note;
+  }
+  if(sc.id==='spend'){
+    const steps=[[0.4,'📱','جوال جديد',22000],[2.6,'✈️','سفرة',10000],[4.8,'🍖','عزايم',0]];
+    let lim=30000; steps.forEach(([a,,,v],i)=>{const prev=i?steps[i-1][3]:30000; if(lt>a) lim=prev+(v-prev)*eo(prog(lt,a+.25,.8));});
+    const beep=steps.some(([a])=>lt>a&&lt<a+.3);
+    svg+=akboor({x:300,y:1720,s:.82,glasses:1,mouth:'grin',armL:-70+Math.sin(lt*8)*10,armR:-10,card:1,rot:Math.sin(lt*7)*2});
+    svg+=`<g transform="translate(540 330)"><rect x="-380" y="0" width="760" height="190" rx="36" fill="rgba(255,255,255,.07)" stroke="${lim<5000?'#E05A47':'#D8B15A'}" stroke-width="6"/></g>`;
+    h+=T(350,46,`المتبقي من الحد`,1,1,'color:#9FB0CF');
+    h+=T(410,96,`${money(lim)} <span style="font-size:56px">ريال</span>`,1,beep?1.06:1,`color:${lim<5000?'#E05A47':'#D8B15A'}`);
+    steps.forEach(([a,em,lab],i)=>{ if(lt>a){const p=pop(t,sc.a+a);
+      h+=`<div style="position:absolute;left:${560+ (i%2)*90}px;top:${640+i*270}px;transform:scale(${p});display:flex;align-items:center;gap:20px;direction:rtl"><span style="font-size:150px">${em}</span><span style="font-size:64px;font-weight:900">${lab}</span></div>`;
+      if(lt<a+.35) h+=`<div style="position:absolute;left:120px;top:1050px;font-size:70px;font-weight:900;color:#7EE08A;transform:rotate(-10deg) scale(${p})">بيب ✔</div>`;}});
+    if(lt>6.4) h+=`<div style="position:absolute;bottom:170px;left:40px;right:40px;text-align:center;font-size:60px;font-weight:900;transform:scale(${pop(t,sc.a+6.4)})">والبطاقة ولا مرة قالت <span class="gold">لا</span> 😎</div>`;
+    h+=note;
+  }
+  if(sc.id==='env'){
+    const fly=eo(prog(lt,.7,.7)); const hit=lt>1.4;
+    h+=T(300,84,`آخر الشهر…`,fade(t,sc.a));
+    svg+=akboor({x:540,y:1740,s:1,glasses:hit?0:1,eyes:hit?'wide':'n',mouth:hit?'o':'grin',shake:hit&&lt<2.1?lt:0,armL:-20,armR:20,sweat:hit?fade(t,sc.a+1.6):0});
+    if(lt>.7&&lt<1.5){svg+=`<g transform="translate(${1250-fly*690} ${500+fly*560}) rotate(${-30+fly*400})"><rect x="-120" y="-80" width="240" height="160" rx="10" fill="#fff" stroke="#2A1F16" stroke-width="6"/><path d="M-120 -80 L0 10 L120 -80" stroke="#2A1F16" stroke-width="6" fill="none"/></g>`}
+    if(hit){h+=`<div style="position:absolute;top:470px;width:100%;text-align:center;transform:scale(${pop(t,sc.a+1.4)})"><span class="pill" style="background:#fff;color:#15213A;font-size:66px">📩 كشف الحساب</span></div>`;
+      h+=`<div style="position:absolute;left:640px;top:900px;font-size:90px;font-weight:900;color:#F2C230;transform:scale(${pop(t,sc.a+1.4)}) rotate(12deg)">بووم!</div>`}
+    h+=note;
+  }
+  if(sc.id==='two'){
+    const p1=pop(t,sc.a+.3),p2=pop(t,sc.a+2.2);
+    h+=T(270,70,`فيه <span class="gold">رقمين</span> 👇`,fade(t,sc.a));
+    svg+=numChar({x:300,y:820,s:p1,label:'المبلغ الإجمالي',val:'٣٠,٠٠٠',mood:'angry',col:'#E4E8EF'});
+    svg+=numChar({x:790,y:860,s:p2*.8,label:'الحد الأدنى',val:'١,٥٠٠',mood:'happy',col:'#F7DE8A',wave:lt>4.5?lt:0,wink:Math.floor(lt*1.2)%2&&lt>3});
+    if(lt>1.2) h+=`<div style="position:absolute;top:1150px;left:40px;width:520px;text-align:center;font-size:42px;font-weight:800;line-height:1.35;opacity:${fade(t,sc.a+1.2)}">تسدّده كامل في وقته<br><span class="gold">= ولا ريال زيادة ✅</span></div>`;
+    if(lt>3.2) h+=`<div style="position:absolute;top:1150px;left:560px;width:480px;text-align:center;font-size:42px;font-weight:800;line-height:1.35;opacity:${fade(t,sc.a+3.2)}">صغير ولطيف…<br><span class="gold">٥٪ بس 😉</span></div>`;
+    if(lt>4.5) h+=`<div style="position:absolute;left:700px;top:480px;font-size:54px;font-weight:900;background:#fff;color:#15213A;border-radius:30px;padding:10px 26px;transform:scale(${pop(t,sc.a+4.5)})">تعال… تعال 😉</div>`;
+    svg+=akboor({x:540,y:1820,s:.48,glasses:1,mouth:lt>5.5?'grin':'smile',look:lt>5.5?1:-1,armL:-20,armR:20});
+    h+=note;
+  }
+  if(sc.id==='q'){
+    const lk=Math.sin(lt*5);
+    svg+=akboor({x:540,y:1740,s:1,glasses:0,eyes:'n',look:lk,mouth:'flat',armR:110,armL:10});
+    h+=`<div style="position:absolute;top:560px;width:100%;text-align:center;font-size:${260+20*Math.sin(lt*8)}px;font-weight:900;color:#D8B15A">؟</div>`;
+    h+=T(270,82,`أي رقم <span class="gold">تختار</span>؟ 🤔`,fade(t,sc.a));
+    h+=`<div style="position:absolute;top:900px;left:60px;font-size:46px;font-weight:900;opacity:.9">٣٠,٠٠٠ 😠</div><div style="position:absolute;top:900px;right:60px;font-size:46px;font-weight:900;color:#F7DE8A">😉 ١,٥٠٠</div>`;
+    h+=note;
+  }
+  if(sc.id==='pay'){
+    const sleep=lt>4.6; const smile=cl(.3+lt/8*1.0,0,1.2);
+    const peek=eo(prog(lt,1.2,1));
+    svg+=bank({x:820,y:1500+ (1-peek)*900,s:.85,smile,calc:sleep?fade(t,sc.a+5):0,brow:sleep?1:.4});
+    if(!sleep){
+      svg+=akboor({x:330,y:1760,s:.9,glasses:1,mouth:'grin',rot:Math.sin(lt*9)*10,armL:-120+Math.sin(lt*9)*40,armR:120-Math.sin(lt*9)*40,y:1760});
+      h+=`<div style="position:absolute;top:290px;width:100%;text-align:center;transform:scale(${pop(t,sc.a+.2)})"><span class="pill" style="background:#2E7D4F;color:#fff;font-size:58px">✅ تم دفع الحد الأدنى</span></div>`;
+      h+=T(440,48,`«البنك طيب… ما يبغى يضغط علي» 😌`,fade(t,sc.a+.8),1,'color:#9FB0CF');
+    } else {
+      svg+=`<g transform="translate(250 1790)"><rect x="-230" y="-30" width="500" height="70" rx="26" fill="#5B6B8C" stroke="#2A1F16" stroke-width="6"/><rect x="150" y="-90" width="130" height="70" rx="30" fill="#fff" stroke="#2A1F16" stroke-width="5"/></g>`;
+      svg+=akboor({x:20,y:1660,s:.68,rot:90,eyes:'closed',mouth:'smile',glasses:0,armL:0,armR:0});
+      ['z','Z','Z'].forEach((z,i)=>{const zp=((lt*0.8+i*.33)%1);h+=`<div style="position:absolute;left:${360+i*40+zp*60}px;top:${1380-zp*250}px;font-size:${50+i*16}px;font-weight:900;opacity:${1-zp};color:#9FB0CF">${z}</div>`});
+      h+=T(300,64,`ونام <span class="gold">مرتاح</span>… 😴`,fade(t,sc.a+4.6));
+      h+=T(420,64,`والبنك؟ يحسب 😏`,fade(t,sc.a+5.6),1,'color:#D8B15A');
+    }
+    h+=note;
+  }
+  if(sc.id==='cta'){
+    h+=T(270,92,`أغلى قرار<br>في حياته… 😬`,fade(t,sc.a));
+    h+=`<div style="position:absolute;top:560px;width:100%;text-align:center;transform:scale(${pop(t,sc.a+1)})"><span class="pill" style="background:#A8442A;color:#fff;font-size:60px">الحلقة ٢ قريباً 👀</span></div>`;
+    h+=`<div style="position:absolute;top:740px;left:70px;right:70px;text-align:center;font-size:58px;font-weight:900;line-height:1.4;opacity:${fade(t,sc.a+1.8)}">وأنت؟ تدفع <span class="terra">الإجمالي</span><br>ولا <span class="terra">الحد الأدنى</span>؟</div>`;
+    h+=`<div style="position:absolute;top:960px;width:100%;text-align:center;font-size:48px;font-weight:800;opacity:${fade(t,sc.a+2.4)}">اكتبها بالتعليقات 👇</div>`;
+    h+=`<div style="position:absolute;top:1060px;width:100%;text-align:center;font-size:46px;font-weight:800;opacity:${fade(t,sc.a+3)}">أرسلها لعكبور اللي تعرفه 😂📤</div>`;
+    h+=avatar(-60,1240+(1-fade(t,sc.a+.4,.6))*500,640,8,t);
+    svg+=bank({x:850,y:1880,s:.55,smile:1.2,brow:1});
+  }
+  document.getElementById('st').innerHTML=`<div class="bg ${sc.bg}">${sc.bg==='navy'?'<div class="grid"></div>':''}</div><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${DEFS}${svg}</svg>${head(sc.bg)}${h}`;
+}
+window.render=render; window.TOTAL=TOTAL;
+</script></body></html>
